@@ -1,4 +1,4 @@
-# Cellar Rat
+# GrapeTap
 
 A daily wine map game for phones. Five trivia clues a day; every answer is a place.
 Tap the map, and the closer you land the deeper you descend into the cellar.

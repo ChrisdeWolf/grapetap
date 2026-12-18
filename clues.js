@@ -1,4 +1,4 @@
-// Cellar Rat clue bank.
+// GrapeTap clue bank.
 // Five tiers of 30 clues, easiest (T1) to hardest (T5). Each day takes one clue
 // from every tier, so a day always ramps from famous to obscure.
 //   c   = the clue shown to the player

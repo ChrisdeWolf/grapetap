@@ -1,4 +1,4 @@
-/* Cellar Rat — daily wine map game. No build step, no server. */
+/* GrapeTap — daily wine map game. No build step, no server. */
 (() => {
   "use strict";
 
@@ -8,7 +8,7 @@
   const FIRST_DAY_UTC = Date.UTC(2026, 11, 15); // puzzle #1 (opens 9pm ET on 14 Dec 2026)
   const MAX_KM = 2000;                         // taps this far away score nothing
   const DEFAULT_RADIUS_KM = 50;                // taps this close score 100
-  const STORE_KEY = "cellar-rat-v1";
+  const STORE_KEY = "cellar-rat-v1"; // old name kept on purpose so saved streaks survive the rename
 
   const LEVELS = [
     { min: 0,   name: "Tasting Room" },
@@ -438,7 +438,7 @@
     show("end");
     renderBar();
     const lvl = levelFor(score);
-    $("endDay").textContent = "Cellar Rat #" + DAY;
+    $("endDay").textContent = "GrapeTap #" + DAY;
     $("endScore").innerHTML = score + "<small> / " + CLUES.length * 100 + "</small>";
     $("endLevel").textContent = "You reached the " + LEVELS[lvl].name;
     $("endRow").textContent = store.results.map((r) => EMOJI[tier(r.s)]).join("");
@@ -475,7 +475,7 @@
   function shareText() {
     const score = total();
     const url = location.origin + location.pathname;
-    return "Cellar Rat #" + DAY + " 🐀\n" +
+    return "GrapeTap #" + DAY + " 🐀\n" +
       score + "/" + CLUES.length * 100 + " · " + LEVELS[levelFor(score)].name + "\n" +
       store.results.map((r) => EMOJI[tier(r.s)]).join("") + "\n" + url;
   }
