@@ -14,6 +14,7 @@ Plain HTML, CSS and JavaScript. No build step, no server, no accounts.
 | `game.js` | Game logic, map drawing, scoring, sharing, daily lock |
 | `clues.js` | The clue bank: 5 difficulty tiers × 30 clues = 30 days, then it loops |
 | `map.json` | Country outlines (Natural Earth 1:50m via the `world-atlas` package, public domain) |
+| `relief.jpg` | Terrain picture drawn under the borders (Natural Earth 1:50m shaded relief, public domain) |
 
 ## Rules as built
 

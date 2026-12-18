@@ -9,8 +9,8 @@
   const MAX_KM = 2000;                         // taps this far away score nothing
   const DEFAULT_RADIUS_KM = 50;                // taps this close score 100
   // Changing this name resets every player: old saved results, streaks and bests are ignored.
-  const STORE_KEY = "grapetap-v2";
-  try { localStorage.removeItem("cellar-rat-v1"); } catch (e) { /* storage blocked */ }
+  const STORE_KEY = "grapetap-v3";
+  try { ["cellar-rat-v1", "grapetap-v2"].forEach((k) => localStorage.removeItem(k)); } catch (e) { /* storage blocked */ }
 
   const LEVELS = [
     { min: 0,   name: "Tasting Room" },
@@ -115,11 +115,12 @@
   const lngOf = (x) => x * 360 - 180;
   const latOf = (y) => (Math.atan(Math.exp((0.5 - y) * 2 * Math.PI)) * 360) / Math.PI - 90;
   const Y_TOP = wy(78), Y_BOTTOM = wy(-58);
-  const K_MAX = 60000;
+  const K_MAX = 20000;                       // beyond this the terrain picture gets too soft
 
   let W = 1, H = 1, dpr = 1;
   const view = { k: 1, x: 0, y: 0 };      // screen = world * k + (x, y)
   let landPath = null;
+  let relief = null;                       // terrain picture, fitted to the map
   let guess = null;                        // {lat, lng}
   let shown = null;                        // {lat, lng} answer once revealed
   let locked = false;
@@ -176,12 +177,16 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = COLOR.sea;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(dpr * view.k, 0, 0, dpr * view.k, dpr * view.x, dpr * view.y);
+    if (relief) {
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(relief, 0, Y_TOP, 1, Y_BOTTOM - Y_TOP);
+    }
     if (landPath) {
-      ctx.setTransform(dpr * view.k, 0, 0, dpr * view.k, dpr * view.x, dpr * view.y);
-      ctx.fillStyle = COLOR.land;
-      ctx.fill(landPath);
-      ctx.strokeStyle = COLOR.border;
-      ctx.lineWidth = 0.8 / view.k;
+      if (!relief) { ctx.fillStyle = COLOR.land; ctx.fill(landPath); }
+      ctx.strokeStyle = relief ? "rgba(45, 22, 30, .62)" : COLOR.border;
+      ctx.lineWidth = (relief ? 1 : 0.8) / view.k;
       ctx.lineJoin = "round";
       ctx.stroke(landPath);
     }
@@ -189,10 +194,10 @@
 
     if (guess && shown) {
       const [gx, gy] = toScreen(guess), [ax, ay] = toScreen(shown);
-      ctx.setLineDash([6, 6]);
-      ctx.strokeStyle = COLOR.cream;
-      ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(ax, ay); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(ax, ay);
+      ctx.strokeStyle = "rgba(255, 255, 255, .75)"; ctx.lineWidth = 4; ctx.stroke();
+      ctx.setLineDash([7, 6]);
+      ctx.strokeStyle = "#2a1408"; ctx.lineWidth = 2; ctx.stroke();
       ctx.setLineDash([]);
     }
     if (shown) {
@@ -240,7 +245,7 @@
   function frameFor(a, b) {
     const x0 = wx(a.lng), x1 = wx(b.lng), y0 = wy(a.lat), y1 = wy(b.lat);
     const dx = Math.abs(x1 - x0), dy = Math.abs(y1 - y0);
-    let k = Math.min(20000, (W * 0.42) / Math.max(dx, 1e-9), (H * 0.36) / Math.max(dy, 1e-9));
+    let k = Math.min(14000, (W * 0.42) / Math.max(dx, 1e-9), (H * 0.36) / Math.max(dy, 1e-9));
     k = Math.max(kMin(), k);
     const saved = { k: view.k, x: view.x, y: view.y };
     view.k = k;
@@ -250,6 +255,22 @@
     const target = { k: view.k, x: view.x, y: view.y };
     Object.assign(view, saved);
     return target;
+  }
+
+  // The terrain picture arrives as a plain latitude/longitude grid. Redraw it
+  // row by row so it lines up with the map's projection.
+  const RELIEF_TOP = 80, RELIEF_BOTTOM = -60; // latitudes covered by relief.jpg
+  function fitRelief(img) {
+    const c = document.createElement("canvas");
+    c.width = Math.min(5400, img.naturalWidth);
+    c.height = Math.round(c.width * (Y_BOTTOM - Y_TOP));
+    const g = c.getContext("2d");
+    for (let j = 0; j < c.height; j++) {
+      const lat = latOf(Y_TOP + ((j + 0.5) / c.height) * (Y_BOTTOM - Y_TOP));
+      const row = ((RELIEF_TOP - lat) / (RELIEF_TOP - RELIEF_BOTTOM)) * img.naturalHeight;
+      g.drawImage(img, 0, Math.max(0, row - 0.5), img.naturalWidth, 1, 0, j, c.width, 1);
+    }
+    return c;
   }
 
   // Turn the bundled country outlines into one drawable shape.
@@ -526,6 +547,10 @@
       $("mapMsg").hidden = false;
       $("mapMsg").textContent = "The map could not load. Check your connection and refresh.";
     });
+
+  const reliefImg = new Image();
+  reliefImg.onload = () => { try { relief = fitRelief(reliefImg); draw(); } catch (e) { /* keep the plain map */ } };
+  reliefImg.src = "relief.jpg";
 
   renderBar();
   const played = store.results.length;
