@@ -8,7 +8,9 @@
   const FIRST_DAY_UTC = Date.UTC(2026, 11, 15); // puzzle #1 (opens 9pm ET on 14 Dec 2026)
   const MAX_KM = 2000;                         // taps this far away score nothing
   const DEFAULT_RADIUS_KM = 50;                // taps this close score 100
-  const STORE_KEY = "cellar-rat-v1"; // old name kept on purpose so saved streaks survive the rename
+  // Changing this name resets every player: old saved results, streaks and bests are ignored.
+  const STORE_KEY = "grapetap-v2";
+  try { localStorage.removeItem("cellar-rat-v1"); } catch (e) { /* storage blocked */ }
 
   const LEVELS = [
     { min: 0,   name: "Tasting Room" },
