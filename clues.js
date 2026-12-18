@@ -212,7 +212,7 @@ function scheduleForPass(pass) {
   const days = Array.from({ length: DAYS_IN_BANK }, () => []);
   const clash = (clue, day, upTo) => days[day].slice(0, upTo).some((c) => kmBetween(c, clue) < MIN_KM_APART);
   TIERS.forEach((tier, t) => {
-    const order = shuffledOrder(tier.length, 1201 + pass * TIERS.length + t);
+    const order = shuffledOrder(tier.length, 1202 + pass * TIERS.length + t);
     for (let i = 0; i < DAYS_IN_BANK; i++) {
       if (!clash(tier[order[i]], i, t)) continue;
       for (let j = 0; j < DAYS_IN_BANK; j++) {
