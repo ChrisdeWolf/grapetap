@@ -51,6 +51,6 @@ Each clue in `clues.js` looks like this:
 
 `r` is optional: the distance in km that still counts as a perfect tap (default 50).
 To add more days, add the same number of clues to every tier (`T1` easiest to `T5` hardest).
-If the total per tier stops being 30, also revisit `STEPS` at the bottom of the file: each step number must share no factors with the tier length.
+The order is shuffled automatically (the same for every player), and reshuffled each time the bank loops.
 
 To change when puzzle #1 falls, the rollover hour, or the scoring distances, edit the settings at the top of `game.js`.

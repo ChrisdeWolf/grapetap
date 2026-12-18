@@ -63,7 +63,19 @@ html, body {
 #intro, #end { overflow-y: auto; padding: 18px 16px 24px; }
 .card { margin: auto; width: 100%; text-align: center; }
 
-.rat { font-size: 62px; line-height: 1; }
+.mascot { display: block; margin: 0 auto; overflow: visible; }
+.mascot .m-body { animation: m-bob 2.8s ease-in-out infinite; }
+.mascot .m-shadow { transform-box: fill-box; transform-origin: center; animation: m-shadow 2.8s ease-in-out infinite; }
+.mascot .m-leaf { transform-origin: 63px 31px; animation: m-leaf 3.4s ease-in-out infinite; }
+.mascot .m-eye { transform-box: fill-box; transform-origin: center; animation: m-blink 4.6s infinite; }
+.mascot .m-eye + .m-eye { animation-delay: .04s; }
+.mascot:active .m-body { animation: m-squish .35s ease-out; }
+@keyframes m-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes m-shadow { 0%, 100% { transform: scaleX(1); opacity: .4; } 50% { transform: scaleX(.78); opacity: .25; } }
+@keyframes m-leaf { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(9deg); } }
+@keyframes m-blink { 0%, 91%, 100% { transform: scaleY(1); } 94%, 96% { transform: scaleY(.1); } }
+@keyframes m-squish { 0% { transform: scale(1); } 40% { transform: scale(1.08, .9) translateY(6px); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .mascot * { animation: none !important; } }
 h1 { font-family: var(--serif); font-size: 40px; margin: 6px 0 0; }
 .tag { color: var(--gold); margin: 4px 0 18px; letter-spacing: .5px; font-size: 14px; text-transform: uppercase; }
 .how { text-align: left; margin: 0 auto 14px; padding: 16px 18px 16px 38px; max-width: 380px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; line-height: 1.45; font-size: 16px; }

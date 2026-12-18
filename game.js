@@ -448,7 +448,7 @@
     LEVELS.forEach((l, n) => {
       const li = document.createElement("li");
       li.className = n === lvl ? "here" : n < lvl ? "passed" : "";
-      const who = document.createElement("span"); who.className = "who"; who.textContent = n === lvl ? "🐀" : n < lvl ? "↓" : "";
+      const who = document.createElement("span"); who.className = "who"; who.textContent = n === lvl ? "🍇" : n < lvl ? "↓" : "";
       const name = document.createElement("span"); name.textContent = l.name;
       const pts = document.createElement("span"); pts.className = "pts"; pts.textContent = l.min + "+";
       li.append(who, name, pts);
@@ -475,7 +475,7 @@
   function shareText() {
     const score = total();
     const url = location.origin + location.pathname;
-    return "GrapeTap #" + DAY + " 🐀\n" +
+    return "GrapeTap #" + DAY + " 🍇\n" +
       score + "/" + CLUES.length * 100 + " · " + LEVELS[levelFor(score)].name + "\n" +
       store.results.map((r) => EMOJI[tier(r.s)]).join("") + "\n" + url;
   }

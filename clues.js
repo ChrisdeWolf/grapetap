@@ -175,13 +175,61 @@ const T5 = [
 
 const TIERS = [T1, T2, T3, T4, T5];
 const DAYS_IN_BANK = T1.length;
-// Each tier is walked in a different fixed order so the same combinations
-// don't line up, and day N always gets one clue from every tier.
-const STEPS = [[1, 0], [7, 3], [11, 5], [13, 8], [17, 11]];
+// Every tier is shuffled separately, using a fixed seed so all players get the
+// same order. Each pass through the bank is shuffled differently, so when the
+// game loops the clues come back in new combinations. Day N always gets one
+// clue from every tier, easiest first.
+function shuffledOrder(length, seed) {
+  let s = (seed * 2654435761) >>> 0;
+  const rand = () => {
+    s = (s + 0x6d2b79f5) >>> 0;
+    let x = Math.imul(s ^ (s >>> 15), 1 | s);
+    x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
+  const order = Array.from({ length }, (_, n) => n);
+  for (let n = length - 1; n > 0; n--) {
+    const k = Math.floor(rand() * (n + 1));
+    [order[n], order[k]] = [order[k], order[n]];
+  }
+  return order;
+}
+
+// Two answers on the same day should not be neighbours, or one clue would
+// give the other away. After shuffling, any such pair is swapped apart.
+const MIN_KM_APART = 300;
+
+function kmBetween(p, q) {
+  const r = Math.PI / 180;
+  const h = Math.sin((q.lat - p.lat) * r / 2) ** 2 +
+    Math.cos(p.lat * r) * Math.cos(q.lat * r) * Math.sin((q.lng - p.lng) * r / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+const passCache = {};
+function scheduleForPass(pass) {
+  if (passCache[pass]) return passCache[pass];
+  const days = Array.from({ length: DAYS_IN_BANK }, () => []);
+  const clash = (clue, day, upTo) => days[day].slice(0, upTo).some((c) => kmBetween(c, clue) < MIN_KM_APART);
+  TIERS.forEach((tier, t) => {
+    const order = shuffledOrder(tier.length, 1201 + pass * TIERS.length + t);
+    for (let i = 0; i < DAYS_IN_BANK; i++) {
+      if (!clash(tier[order[i]], i, t)) continue;
+      for (let j = 0; j < DAYS_IN_BANK; j++) {
+        if (j !== i && !clash(tier[order[j]], i, t) && !clash(tier[order[i]], j, t)) {
+          [order[i], order[j]] = [order[j], order[i]];
+          break;
+        }
+      }
+    }
+    order.forEach((n, i) => days[i].push(tier[n]));
+  });
+  return (passCache[pass] = days);
+}
 
 function cluesForDay(dayNumber) {
-  const i = (((dayNumber - 1) % DAYS_IN_BANK) + DAYS_IN_BANK) % DAYS_IN_BANK;
-  return TIERS.map((tier, t) => tier[(i * STEPS[t][0] + STEPS[t][1]) % DAYS_IN_BANK]);
+  const d = Math.max(0, dayNumber - 1);
+  return scheduleForPass(Math.floor(d / DAYS_IN_BANK))[d % DAYS_IN_BANK];
 }
 
 if (typeof module !== "undefined") module.exports = { TIERS, cluesForDay, DAYS_IN_BANK };
