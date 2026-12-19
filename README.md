@@ -19,7 +19,7 @@ Plain HTML, CSS and JavaScript. No build step, no server, no accounts.
 ## Rules as built
 
 - 5 clues a day, easy to hard, untimed. Same clues for everyone.
-- Up to 100 points per clue: full marks within about 50 km (some large regions get a wider radius), falling to 0 at 2,000 km.
+- Up to 100 points per clue: full marks within about 50 km (some large regions get a wider radius), then easing off gently: about 90 points at 500 km (300 miles) away, about 50 at 1,200 km, and close to nothing beyond 3,000 km.
 - New puzzle at 9pm New York time, all year round.
 - One play per day, remembered in the browser (`localStorage`), along with streak and best score.
 - Closing the page mid-game resumes at the same clue.

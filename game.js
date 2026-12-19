@@ -6,7 +6,7 @@
   const ROLLOVER_HOUR = 21;                    // new puzzle at 9pm...
   const ROLLOVER_ZONE = "America/New_York";    // ...New York time, all year
   const FIRST_DAY_UTC = Date.UTC(2026, 11, 15); // puzzle #1 (opens 9pm ET on 14 Dec 2026)
-  const MAX_KM = 2000;                         // taps this far away score nothing
+  const FALLOFF_KM = 1400;                     // bigger = more forgiving: about 90 points at 500 km off, 50 at 1,200 km
   const DEFAULT_RADIUS_KM = 50;                // taps this close score 100
   // Changing this name resets every player: old saved results, streaks and bests are ignored.
   const STORE_KEY = "grapetap-v3";
@@ -17,8 +17,8 @@
     { min: 100, name: "Tasting Room" },
     { min: 200, name: "Barrel Hall" },
     { min: 300, name: "Bottling Line" },
-    { min: 400, name: "Aging Cellar" },
-    { min: 470, name: "Private Reserve" },
+    { min: 440, name: "Aging Cellar" },
+    { min: 485, name: "Private Reserve" },
   ];
 
   const $ = (id) => document.getElementById(id);
@@ -83,8 +83,8 @@
 
   function pointsFor(km, radius) {
     if (km <= radius) return 100;
-    const t = (km - radius) / (MAX_KM - radius);
-    return t >= 1 ? 0 : Math.round(100 * (1 - t) * (1 - t));
+    const d = (km - radius) / FALLOFF_KM;
+    return Math.round(100 * Math.exp(-d * d));
   }
 
   // Per-clue emoji: 98+ = 🍾, 90+ = 🥂, 60+ = 🍷, 30+ = 🧃, 1+ = 🟧, 0 = ⬛
