@@ -498,7 +498,8 @@
 
   function shareText() {
     const score = total();
-    const url = location.origin + location.pathname;
+    // No "https://" on the link, so chat apps keep it in the same bubble.
+    const url = (location.host + location.pathname).replace(/\/$/, "");
     return "GrapeTap #" + DAY + " 🍇 " + score + "/" + CLUES.length * 100 + "\n" +
       LEVELS[levelFor(score)].name + " " + store.results.map((r) => EMOJI[tier(r.s)]).join("") + "\n\n" +
       url;
