@@ -17,7 +17,7 @@
     { min: 100, name: "Tasting Room" },
     { min: 200, name: "Barrel Hall" },
     { min: 300, name: "Bottling Line" },
-    { min: 400, name: "Library Vault" },
+    { min: 400, name: "Aging Cellar" },
     { min: 470, name: "Founder's Stash" },
   ];
 
