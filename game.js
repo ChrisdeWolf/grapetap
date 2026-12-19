@@ -498,12 +498,12 @@
 
   function shareText() {
     const score = total();
-    // The link sits mid-message, without "https://", so chat apps keep
-    // everything in one bubble instead of splitting the link off on its own.
+    // No "https://" on the link, so chat apps are less likely to split it
+    // off into its own bubble.
     const url = (location.host + location.pathname).replace(/\/$/, "");
     return "GrapeTap #" + DAY + " 🍇 " + score + "/" + CLUES.length * 100 + "\n" +
-      "Play: " + url + "\n" +
-      LEVELS[levelFor(score)].name + " " + store.results.map((r) => EMOJI[tier(r.s)]).join("");
+      LEVELS[levelFor(score)].name + " " + store.results.map((r) => EMOJI[tier(r.s)]).join("") + "\n\n" +
+      url;
   }
 
   let toastTimer = 0;
