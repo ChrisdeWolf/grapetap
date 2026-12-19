@@ -13,10 +13,10 @@
   try { ["cellar-rat-v1", "grapetap-v2"].forEach((k) => localStorage.removeItem(k)); } catch (e) { /* storage blocked */ }
 
   const LEVELS = [
-    { min: 0,   name: "Tasting Room" },
-    { min: 100, name: "Barrel Hall" },
-    { min: 200, name: "Bottle Racks" },
-    { min: 300, name: "Old Vintages" },
+    { min: 0,   name: "Crush Pad" },
+    { min: 100, name: "Tasting Room" },
+    { min: 200, name: "Barrel Hall" },
+    { min: 300, name: "Bottling Line" },
     { min: 400, name: "Library Vault" },
     { min: 470, name: "Founder's Stash" },
   ];
