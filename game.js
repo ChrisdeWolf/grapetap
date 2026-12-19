@@ -87,9 +87,9 @@
     return t >= 1 ? 0 : Math.round(100 * (1 - t) * (1 - t));
   }
 
-  // Per-clue emoji: 100 = 🍾, 90+ = 🥂, 60+ = 🍷, 30+ = 🧃, 1+ = 💧, 0 = 💀
-  const tier = (s) => (s >= 100 ? 5 : s >= 90 ? 4 : s >= 60 ? 3 : s >= 30 ? 2 : s > 0 ? 1 : 0);
-  const EMOJI = ["💀", "💧", "🧃", "🍷", "🥂", "🍾"];
+  // Per-clue emoji: 98+ = 🍾, 90+ = 🥂, 60+ = 🍷, 30+ = 🧃, 1+ = 🟧, 0 = ⬛
+  const tier = (s) => (s >= 98 ? 5 : s >= 90 ? 4 : s >= 60 ? 3 : s >= 30 ? 2 : s > 0 ? 1 : 0);
+  const EMOJI = ["⬛", "🟧", "🧃", "🍷", "🥂", "🍾"];
 
   function levelFor(score) {
     let i = 0;
