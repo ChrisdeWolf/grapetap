@@ -18,7 +18,7 @@
     { min: 200, name: "Barrel Hall" },
     { min: 300, name: "Bottling Line" },
     { min: 400, name: "Aging Cellar" },
-    { min: 470, name: "Founder's Stash" },
+    { min: 470, name: "Private Reserve" },
   ];
 
   const $ = (id) => document.getElementById(id);
