@@ -51,7 +51,7 @@ html, body {
 #pips { display: flex; gap: 5px; margin-left: auto; }
 .pip { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--line); background: transparent; }
 .pip.now { border-color: var(--gold); }
-.pip.s4 { background: #c0305d; border-color: #c0305d; }
+.pip.s5, .pip.s4 { background: #c0305d; border-color: #c0305d; }
 .pip.s3 { background: #e0574a; border-color: #e0574a; }
 .pip.s2 { background: #e08a3a; border-color: #e08a3a; }
 .pip.s1 { background: #d9c14a; border-color: #d9c14a; }

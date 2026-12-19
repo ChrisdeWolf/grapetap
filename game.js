@@ -87,8 +87,9 @@
     return t >= 1 ? 0 : Math.round(100 * (1 - t) * (1 - t));
   }
 
-  const tier = (s) => (s >= 90 ? 4 : s >= 60 ? 3 : s >= 30 ? 2 : s > 0 ? 1 : 0);
-  const EMOJI = ["⬛", "🟨", "🟧", "🟥", "🍷"];
+  // Per-clue emoji: 100 = 🍾, 90+ = 🥂, 60+ = 🍷, 30+ = 🧃, 1+ = 💧, 0 = 💀
+  const tier = (s) => (s >= 100 ? 5 : s >= 90 ? 4 : s >= 60 ? 3 : s >= 30 ? 2 : s > 0 ? 1 : 0);
+  const EMOJI = ["💀", "💧", "🧃", "🍷", "🥂", "🍾"];
 
   function levelFor(score) {
     let i = 0;
@@ -497,10 +498,12 @@
 
   function shareText() {
     const score = total();
-    const url = location.origin + location.pathname;
-    return "GrapeTap #" + DAY + " 🍇\n" +
-      score + "/" + CLUES.length * 100 + " · " + LEVELS[levelFor(score)].name + "\n" +
-      store.results.map((r) => EMOJI[tier(r.s)]).join("") + "\n" + url;
+    // The link sits mid-message, without "https://", so chat apps keep
+    // everything in one bubble instead of splitting the link off on its own.
+    const url = (location.host + location.pathname).replace(/\/$/, "");
+    return "GrapeTap #" + DAY + " 🍇 " + score + "/" + CLUES.length * 100 + "\n" +
+      "Play: " + url + "\n" +
+      LEVELS[levelFor(score)].name + " " + store.results.map((r) => EMOJI[tier(r.s)]).join("");
   }
 
   let toastTimer = 0;
