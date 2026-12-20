@@ -1,7 +1,7 @@
 # GrapeTap
 
 A daily wine map game for phones. Five trivia clues a day; every answer is a place.
-Tap the map, and the closer you land the deeper you descend into the cellar.
+Tap the map, and the closer you land the higher your rank, from Cellar Rat to Master of Wine.
 
 Plain HTML, CSS and JavaScript. No build step, no server, no accounts.
 
@@ -12,7 +12,7 @@ Plain HTML, CSS and JavaScript. No build step, no server, no accounts.
 | `index.html` | The page |
 | `style.css` | Look and layout |
 | `game.js` | Game logic, map drawing, scoring, sharing, daily lock |
-| `clues.js` | The clue bank: 5 difficulty tiers × 30 clues = 30 days, then it loops |
+| `clues.js` | The clue bank: 5 difficulty tiers × 34 clues = 34 days, then it loops |
 | `map.json` | Country outlines (Natural Earth 1:50m via the `world-atlas` package, public domain) |
 | `relief.jpg` | Terrain picture drawn under the borders (Natural Earth 1:50m shaded relief, public domain) |
 

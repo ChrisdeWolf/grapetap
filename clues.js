@@ -1,11 +1,12 @@
 // GrapeTap clue bank.
-// Five tiers of 30 clues, easiest (T1) to hardest (T5). Each day takes one clue
+// Five tiers of 34 clues, easiest (T1) to hardest (T5). Each day takes one clue
 // from every tier, so a day always ramps from famous to obscure.
 //   c   = the clue shown to the player
 //   a   = the answer revealed after the tap
 //   lat, lng = where the answer is
 //   f   = fun fact shown after the tap
 //   r   = optional radius in km that counts as a perfect tap (default 50)
+//   b   = optional brand the clue is about (never shown to the player)
 // To add more days, add the same number of clues to every tier.
 
 const T1 = [
@@ -39,6 +40,11 @@ const T1 = [
   { c: "Amarone comes from the hills outside the city where Romeo and Juliet is set.", a: "Valpolicella, near Verona", lat: 45.44, lng: 10.99, f: "Amarone grapes are dried for months before pressing, concentrating the sugars." },
   { c: "Distil wine twice in copper stills near this town on the Charente river and you get a famous brandy.", a: "Cognac, France", lat: 45.7, lng: -0.33, f: "The spirit that evaporates from the barrels is known as the angels' share." },
   { c: "Chalk hills in this south-coast county now grow sparkling wine that rivals Champagne.", a: "Sussex, England", lat: 50.9, lng: -0.1, r: 80, f: "The chalk here is part of the same geological seam that runs under Champagne." },
+  // FXMUSA brand clues (b = brand; two clues about one brand never share a day)
+  { b: "Mionetto", c: "Francesco Mionetto founded his Prosecco house in 1887 in this hill town, which is still the brand's home.", a: "Valdobbiadene, Italy", lat: 45.9, lng: 12.0, f: "Mionetto was among the first Prosecco brands imported to the US, and the first to open an office there." },
+  { b: "Freixenet", c: "Freixenet, the cava house behind Cordon Negro's black bottle, was founded in 1914 in this Catalan town.", a: "Sant Sadurní d'Anoia, Spain", lat: 41.43, lng: 1.79, f: "Cordon Negro launched in 1974, and its matte black bottle is now known worldwide." },
+  { b: "Korbel", c: "Korbel has made sparkling wine by the traditional method in this Sonoma County river valley since 1882.", a: "Russian River Valley (Guerneville), California", lat: 38.5, lng: -123.0, f: "Korbel sparkling wines have been served at 10 US presidential inaugurations." },
+  { b: "Alfred Gratien", c: "Champagne house Alfred Gratien, founded in 1864, makes its wines in this town on the Marne.", a: "Épernay, France", lat: 49.04, lng: 3.96, f: "Along with Krug, Alfred Gratien is the only major Champagne house to age all its wine in oak barrels, and it skips malolactic fermentation." },
 ];
 
 const T2 = [
@@ -72,6 +78,11 @@ const T2 = [
   { c: "This island state is known for cool-climate sparkling wine, Pinot Noir and its own 'devil'.", a: "Tasmania, Australia", lat: -42.0, lng: 147.0, r: 150, f: "Tasmania makes only around 1% of Australia's wine, but much of its best fizz." },
   { c: "Commandaria, often called the oldest named wine still in production, comes from this Mediterranean island.", a: "Cyprus", lat: 34.85, lng: 32.9, r: 80, f: "It is named after the Commandery of the Knights Hospitaller, who made it in the 12th century." },
   { c: "This valley just inland from the port of Ensenada produces most of its country's wine.", a: "Valle de Guadalupe, Mexico", lat: 32.07, lng: -116.62, f: "The valley produces the great majority of Mexican wine." },
+  // FXMUSA brand clues (b = brand; two clues about one brand never share a day)
+  { b: "Gloria Ferrer", c: "Named after José Ferrer's wife, Gloria Ferrer was the first sparkling wine producer in this cool region spanning Napa and Sonoma.", a: "Carneros, California", lat: 38.24, lng: -122.4, f: "The first vines went in in 1984, and the winery opened in 1986." },
+  { b: "Schloss Johannisberg", c: "Only Riesling has grown at this hilltop Rheingau estate since 1720, and it calls itself the oldest Riesling winery in the world.", a: "Schloss Johannisberg, Germany", lat: 50.0, lng: 7.98, f: "Its vineyards are first mentioned in records from the year 817." },
+  { b: "Castello di Monsanto", c: "Castello di Monsanto makes its Chianti Classico around a hilltop castle in this commune between Florence and Siena.", a: "Barberino Tavarnelle, Tuscany", lat: 43.53, lng: 11.18, f: "Monsanto's 1962 Il Poggio Riserva is often called the first true cru of Chianti Classico." },
+  { b: "Segura Viudas", c: "Segura Viudas makes cava at a stone manor that began as a defensive tower about a thousand years ago, in this Penedès village.", a: "Torrelavit, Spain", lat: 41.45, lng: 1.73, f: "A deed from 1156 calls the building Domus de Reÿm, 'the house of grapes'." },
 ];
 
 const T3 = [
@@ -105,6 +116,11 @@ const T3 = [
   { c: "Sassicaia, the original 'Super Tuscan', comes from this coastal village.", a: "Bolgheri, Italy", lat: 43.23, lng: 10.61, f: "Sassicaia was first sold as a humble 'table wine' because it broke the local rules." },
   { c: "Monks near this town claim to have made sparkling wine in 1531, long before Champagne.", a: "Limoux, France", lat: 43.05, lng: 2.22, f: "The wine is Blanquette de Limoux, from the Mauzac grape." },
   { c: "A cave here held the oldest known winery, about 6,100 years old.", a: "Areni, Armenia", lat: 39.73, lng: 45.2, r: 80, f: "The same cave also yielded the world's oldest known leather shoe." },
+  // FXMUSA brand clues (b = brand; two clues about one brand never share a day)
+  { b: "Gratien & Meyer", c: "Gratien & Meyer ages its Loire sparkling wines in about 5 km of cellars carved into tuffeau stone beneath this town.", a: "Saumur, France", lat: 47.26, lng: -0.08, f: "The cellars look out over the Loire, and the house has made sparkling wine here since 1864." },
+  { b: "Pertinace", c: "Pertinace, a growers' winery founded in 1973, makes Barbaresco in this small Langhe village.", a: "Treiso, Piedmont", lat: 44.69, lng: 8.09, f: "Its 17 grower members farm about 100 hectares of vineyards between them." },
+  { b: "Vionta", c: "Vionta Albariño is made in Meaño, in this Atlantic valley often called the birthplace of Albariño.", a: "Val do Salnés, Rías Baixas, Spain", lat: 42.45, lng: -8.78, f: "The vineyards feel the cool influence of the Ría de Arousa and the Atlantic Ocean." },
+  { b: "Henkell Freixenet", c: "Mionetto, Freixenet and Alfred Gratien all belong to the Henkell Freixenet group, headquartered in this German city on the Rhine.", a: "Wiesbaden, Germany", lat: 50.08, lng: 8.24, f: "Henkell bought Mionetto in 2008 and took a majority stake in Freixenet in 2018." },
 ];
 
 const T4 = [
@@ -138,6 +154,11 @@ const T4 = [
   { c: "Vines grow on volcanic basalt on this disputed plateau above the Sea of Galilee.", a: "Golan Heights", lat: 33.0, lng: 35.75, f: "Vineyards here reach about 1,200 metres above sea level." },
   { c: "Wine is aged in caves carved from soft volcanic rock in this region of 'fairy chimneys'.", a: "Cappadocia, Turkey", lat: 38.63, lng: 34.83, r: 60, f: "The local white grape is called Emir." },
   { c: "Its country's smallest town gives its name to a grape whose wine Winston Churchill reputedly ordered by the barrel.", a: "Melnik, Bulgaria", lat: 41.52, lng: 23.39, f: "Melnik has only a few hundred residents and is surrounded by sandstone pyramids." },
+  // FXMUSA brand clues (b = brand; two clues about one brand never share a day)
+  { b: "Gloria Ferrer", c: "José and Gloria Ferrer left this Mediterranean city in the early 1980s to start a sparkling wine estate in Sonoma.", a: "Barcelona, Spain", lat: 41.39, lng: 2.17, f: "They named the estate after Gloria rather than José." },
+  { b: "Korbel", c: "More than half of all the brandy Korbel makes is drunk in this Midwestern state.", a: "Wisconsin, USA", lat: 44.5, lng: -89.8, r: 200, f: "Korbel's founders, three brothers from Bohemia, started their Sonoma winery in 1882." },
+  { b: "Schloss Johannisberg", c: "Schloss Johannisberg's first Spätlese, in 1775, happened because a courier was late bringing harvest permission from the prince-abbot of this town.", a: "Fulda, Germany", lat: 50.55, lng: 9.68, f: "The late-picked grapes made such good wine that Spätlese (late harvest) became a style of its own." },
+  { b: "Gratien & Meyer", c: "Gratien & Meyer takes its name partly from Jean-Albert Meyer, a young winemaker from this French region on the German border.", a: "Alsace, France", lat: 48.3, lng: 7.45, r: 80, f: "Meyer went into partnership with Alfred Gratien in Saumur in 1896." },
 ];
 
 const T5 = [
@@ -171,10 +192,16 @@ const T5 = [
   { c: "According to Genesis, Noah planted a vineyard after the ark came to rest on this mountain.", a: "Mount Ararat, Turkey", lat: 39.7, lng: 44.3, r: 80, f: "Noah is also the Bible's first recorded case of having one glass too many." },
   { c: "Napoleon's first exile was on this island, known for sweet red Aleatico.", a: "Elba, Italy", lat: 42.78, lng: 10.27, f: "He stayed less than a year before escaping back to France." },
   { c: "The rare white grape Kéknyelű grows on a volcanic hill on the north shore of Central Europe's largest lake.", a: "Badacsony, Lake Balaton, Hungary", lat: 46.8, lng: 17.5, f: "Kéknyelű means 'blue-stalked'." },
+  // FXMUSA brand clues (b = brand; two clues about one brand never share a day)
+  { b: "Korbel", c: "Before their winery, the Korbel brothers launched a satirical weekly called The Wasp in this city in 1876.", a: "San Francisco, California", lat: 37.77, lng: -122.42, f: "The brothers had come to California from Bohemia." },
+  { b: "Pertinace", c: "Pertinace is named after the Roman emperor Pertinax, born in 126 AD in this Piedmont town, now famous for truffles.", a: "Alba, Piedmont", lat: 44.7, lng: 8.03, f: "Pertinax ruled Rome for less than three months, in 193 AD." },
+  { b: "Schloss Johannisberg", c: "Schloss Johannisberg was given to Prince Metternich in 1816 as a reward for his work at a peace congress held in this capital.", a: "Vienna, Austria", lat: 48.21, lng: 16.37, f: "In return, the Habsburgs claimed a tenth of the estate's yield every year." },
+  { b: "Alfred Gratien", c: "In 1864, aged 23, Alfred Gratien set up his first sparkling wine business in this Loire town, before adding a Champagne house.", a: "Saumur, France", lat: 47.26, lng: -0.08, f: "That Loire business is today's Gratien & Meyer, sister house to Champagne Alfred Gratien." },
 ];
 
 const TIERS = [T1, T2, T3, T4, T5];
 const DAYS_IN_BANK = T1.length;
+
 // Every tier is shuffled separately, using a fixed seed so all players get the
 // same order. Each pass through the bank is shuffled differently, so when the
 // game loops the clues come back in new combinations. Day N always gets one
@@ -196,7 +223,8 @@ function shuffledOrder(length, seed) {
 }
 
 // Two answers on the same day should not be neighbours, or one clue would
-// give the other away. After shuffling, any such pair is swapped apart.
+// give the other away. The same goes for two clues about one brand. After
+// shuffling, any such pair is swapped apart.
 const MIN_KM_APART = 300;
 
 function kmBetween(p, q) {
@@ -206,16 +234,54 @@ function kmBetween(p, q) {
   return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 
-const passCache = {};
-function scheduleForPass(pass) {
-  if (passCache[pass]) return passCache[pass];
-  const days = Array.from({ length: DAYS_IN_BANK }, () => []);
+const tooAlike = (p, q) => kmBetween(p, q) < MIN_KM_APART || (p.b && p.b === q.b);
+
+// Builds one pass: a list of days, each with one clue per tier.
+//   tiers    = the clue lists to draw from
+//   seedFor  = (tier number) => shuffle seed
+//   arrange  = optional (order, tier number) => order, to adjust a tier's
+//              order after shuffling
+//   pinned   = optional (tier number) => true if that tier's first day must
+//              stay exactly as arranged
+function buildPass(tiers, seedFor, arrange, pinned) {
+  const length = tiers[0].length;
+  const days = Array.from({ length }, () => []);
+  const clash = (clue, day, upTo) => days[day].slice(0, upTo).some((c) => tooAlike(c, clue));
+  tiers.forEach((tier, t) => {
+    let order = shuffledOrder(length, seedFor(t));
+    if (arrange) order = arrange(order, t);
+    const fixed = (day) => day === 0 && pinned && pinned(t);
+    for (let i = 0; i < length; i++) {
+      if (fixed(i) || !clash(tier[order[i]], i, t)) continue;
+      // Look for a swap partner nearby first, so clues stay roughly where the shuffle put them.
+      for (let step = 1; step < length; step++) {
+        const j = (i + step) % length;
+        if (fixed(j)) continue;
+        if (!clash(tier[order[j]], i, t) && !clash(tier[order[i]], j, t)) {
+          [order[i], order[j]] = [order[j], order[i]];
+          break;
+        }
+      }
+    }
+    order.forEach((n, i) => days[i].push(tier[n]));
+  });
+  return days;
+}
+
+// ---- Original schedule: puzzles #1 to #6 used the first 30 clues of each tier.
+// Kept as it was so those puzzles never change.
+const ORIGINAL_SIZE = 30;
+const ORIGINAL_TIERS = TIERS.map((tier) => tier.slice(0, ORIGINAL_SIZE));
+let originalDays = null;
+function originalSchedule() {
+  if (originalDays) return originalDays;
+  const days = Array.from({ length: ORIGINAL_SIZE }, () => []);
   const clash = (clue, day, upTo) => days[day].slice(0, upTo).some((c) => kmBetween(c, clue) < MIN_KM_APART);
-  TIERS.forEach((tier, t) => {
-    const order = shuffledOrder(tier.length, 1202 + pass * TIERS.length + t);
-    for (let i = 0; i < DAYS_IN_BANK; i++) {
+  ORIGINAL_TIERS.forEach((tier, t) => {
+    const order = shuffledOrder(tier.length, 1202 + t);
+    for (let i = 0; i < ORIGINAL_SIZE; i++) {
       if (!clash(tier[order[i]], i, t)) continue;
-      for (let j = 0; j < DAYS_IN_BANK; j++) {
+      for (let j = 0; j < ORIGINAL_SIZE; j++) {
         if (j !== i && !clash(tier[order[j]], i, t) && !clash(tier[order[i]], j, t)) {
           [order[i], order[j]] = [order[j], order[i]];
           break;
@@ -224,12 +290,44 @@ function scheduleForPass(pass) {
     }
     order.forEach((n, i) => days[i].push(tier[n]));
   });
-  return (passCache[pass] = days);
+  return (originalDays = days);
+}
+
+// ---- Current schedule: starts with puzzle #7, when the brand clues joined.
+const NEW_FROM_DAY = 7;
+// Puzzle #7 opens with these three brand clues (one each from tiers 1 to 3).
+const OPENING_ANSWERS = ["Valdobbiadene, Italy", "Carneros, California", "Saumur, France"];
+
+const passCache = {};
+function scheduleForPass(pass) {
+  if (passCache[pass]) return passCache[pass];
+  const seedFor = (t) => 2026 + pass * TIERS.length + t;
+  if (pass > 0) return (passCache[pass] = buildPass(TIERS, seedFor));
+
+  // First pass only: clues already played in puzzles #1 to #6 go to the back
+  // of the queue, and puzzle #7 gets its three chosen brand clues.
+  const played = new Set();
+  for (let d = 0; d < NEW_FROM_DAY - 1; d++) originalSchedule()[d].forEach((c) => played.add(c));
+  const arrange = (order, t) => {
+    const tier = TIERS[t];
+    const fresh = order.filter((n) => !played.has(tier[n]));
+    const seen = order.filter((n) => played.has(tier[n]));
+    const out = fresh.concat(seen);
+    const want = OPENING_ANSWERS[t];
+    if (want) {
+      const at = out.findIndex((n) => tier[n].a === want && tier[n].b);
+      if (at > 0) out.unshift(out.splice(at, 1)[0]);
+    }
+    return out;
+  };
+  return (passCache[pass] = buildPass(TIERS, seedFor, arrange, (t) => !!OPENING_ANSWERS[t]));
 }
 
 function cluesForDay(dayNumber) {
-  const d = Math.max(0, dayNumber - 1);
+  const day = Math.max(1, dayNumber);
+  if (day < NEW_FROM_DAY) return originalSchedule()[day - 1];
+  const d = day - NEW_FROM_DAY;
   return scheduleForPass(Math.floor(d / DAYS_IN_BANK))[d % DAYS_IN_BANK];
 }
 
-if (typeof module !== "undefined") module.exports = { TIERS, cluesForDay, DAYS_IN_BANK };
+if (typeof module !== "undefined") module.exports = { TIERS, cluesForDay, DAYS_IN_BANK, tooAlike, NEW_FROM_DAY };

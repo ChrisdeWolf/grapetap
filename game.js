@@ -13,12 +13,12 @@
   try { ["cellar-rat-v1", "grapetap-v2"].forEach((k) => localStorage.removeItem(k)); } catch (e) { /* storage blocked */ }
 
   const LEVELS = [
-    { min: 0,   name: "Crush Pad" },
-    { min: 100, name: "Tasting Room" },
-    { min: 200, name: "Barrel Hall" },
-    { min: 300, name: "Bottling Line" },
-    { min: 420, name: "Aging Cellar" },
-    { min: 480, name: "Private Reserve" },
+    { min: 0,   name: "Cellar Rat" },
+    { min: 100, name: "Vigneron" },
+    { min: 200, name: "Enologist" },
+    { min: 300, name: "Chef de Cave" },
+    { min: 420, name: "Wine Critic" },
+    { min: 480, name: "Master of Wine" },
   ];
 
   const $ = (id) => document.getElementById(id);
@@ -444,7 +444,7 @@
     $("revDist").textContent = s === 100 ? "Spot on · " + fmtKm(km) + " away" : fmtKm(km) + " away";
     $("revPts").innerHTML = "+" + s + " <small>/100</small>";
     $("revFact").textContent = clue.f;
-    $("nextBtn").textContent = store.results.length >= CLUES.length ? "See how deep you got" : "Next clue";
+    $("nextBtn").textContent = store.results.length >= CLUES.length ? "See your rank" : "Next clue";
     $("guessBar").hidden = true;
     $("reveal").hidden = false;
     renderBar();
@@ -464,15 +464,15 @@
     const lvl = levelFor(score);
     $("endDay").textContent = "GrapeTap #" + DAY;
     $("endScore").innerHTML = score + "<small> / " + CLUES.length * 100 + "</small>";
-    $("endLevel").textContent = "You reached the " + LEVELS[lvl].name;
+    $("endLevel").textContent = "Your rank: " + LEVELS[lvl].name;
     $("endRow").textContent = store.results.map((r) => EMOJI[tier(r.s)]).join("");
 
     const shaft = $("shaft");
     shaft.innerHTML = "";
-    LEVELS.forEach((l, n) => {
+    LEVELS.map((l, n) => [l, n]).reverse().forEach(([l, n]) => {
       const li = document.createElement("li");
       li.className = n === lvl ? "here" : n < lvl ? "passed" : "";
-      const who = document.createElement("span"); who.className = "who"; who.textContent = n === lvl ? "🍇" : n < lvl ? "↓" : "";
+      const who = document.createElement("span"); who.className = "who"; who.textContent = n === lvl ? "🍇" : n < lvl ? "✓" : "";
       const name = document.createElement("span"); name.textContent = l.name;
       const pts = document.createElement("span"); pts.className = "pts"; pts.textContent = l.min + "+";
       li.append(who, name, pts);
@@ -560,7 +560,7 @@
     finish(false);
   } else {
     show("intro");
-    if (played > 0) $("startBtn").textContent = "Continue descent (clue " + (played + 1) + ")";
+    if (played > 0) $("startBtn").textContent = "Continue (clue " + (played + 1) + ")";
     const st = liveStreak();
     $("introStats").textContent = st > 0 ? "Current streak: " + st + " day" + (st === 1 ? "" : "s") : "";
   }
