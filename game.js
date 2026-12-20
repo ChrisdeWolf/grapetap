@@ -444,6 +444,9 @@
     $("revDist").textContent = s === 100 ? "Spot on · " + fmtKm(km) + " away" : fmtKm(km) + " away";
     $("revPts").innerHTML = "+" + s + " <small>/100</small>";
     $("revFact").textContent = clue.f;
+    $("revBg").textContent = clue.h || "";
+    $("revMore").hidden = !clue.h;
+    $("revMore").open = false;
     $("nextBtn").textContent = store.results.length >= CLUES.length ? "See your rank" : "Next clue";
     $("guessBar").hidden = true;
     $("reveal").hidden = false;
