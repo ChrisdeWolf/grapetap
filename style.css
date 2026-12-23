@@ -139,11 +139,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .stats b { display: block; font-family: var(--serif); font-size: 26px; color: var(--gold); }
 .stats span { font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
 
-#recap { max-width: 380px; margin: 16px auto 0; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
-#recap summary { cursor: pointer; color: var(--muted); font-size: 15px; }
-#recapList { list-style: none; margin: 10px 0 2px; padding: 0; font-size: 15px; }
-#recapList li { display: flex; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); }
-#recapList li span:last-child { margin-left: auto; color: var(--gold); white-space: nowrap; }
+#recap { max-width: 380px; margin: 20px auto 0; text-align: left; }
+#recap h2 { font-family: var(--serif); font-size: 20px; margin: 0; }
+#recap > .fine { margin: 2px 0 10px; }
+#recapList details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0 14px; margin-top: 8px; }
+#recapList summary { display: flex; align-items: center; gap: 10px; padding: 12px 0; cursor: pointer; font-size: 15.5px; list-style: none; }
+#recapList summary::-webkit-details-marker { display: none; }
+#recapList summary .ans { flex: 1; font-weight: 600; }
+#recapList summary .pts { color: var(--gold); font-variant-numeric: tabular-nums; }
+#recapList summary::after { content: "+"; color: var(--muted); font-size: 18px; width: 12px; text-align: center; }
+#recapList details[open] summary::after { content: "−"; }
+#recapList details[open] { padding-bottom: 12px; }
+#recapList p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.45; }
+#recapList p:last-child { margin-bottom: 0; }
+#recapList .label { color: var(--gold); font-size: 11.5px; letter-spacing: 1.1px; text-transform: uppercase; margin-bottom: 3px; }
+#recapList .clue { font-family: var(--serif); font-size: 15.5px; }
+#recapList .dist, #recapList .bg { color: var(--muted); }
 
 #toast {
   position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
@@ -160,3 +171,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #revMore { margin: 0 0 14px; border-top: 1px solid var(--line); padding-top: 8px; }
 #revMore summary { cursor: pointer; color: var(--gold); font-size: 14px; font-weight: 600; }
 #revBg { margin: 8px 0 0; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+
+/* Legal links and cookie consent */
+a { color: var(--gold); }
+.link { background: none; border: 0; padding: 0; color: var(--gold); text-decoration: underline; font-size: inherit; }
+.legal { margin-bottom: 0; }
+#consent { padding: 12px 14px; background: var(--panel-2); border-top: 1px solid var(--line); }
+#consent p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.4; }
+.consentBtns { display: flex; gap: 10px; }
+.consentBtns button { flex: 1; min-height: 44px; border-radius: 10px; border: 1px solid var(--gold); background: var(--gold); color: #2a1408; font-weight: 700; font-size: 15px; }
+
+/* Plain text pages (privacy) */
+.doc { max-width: 560px; margin: 0 auto; padding: 22px 18px 40px; line-height: 1.5; font-size: 16px; }
+.doc h1 { font-size: 30px; margin: 0 0 4px; }
+.doc h2 { font-family: var(--serif); font-size: 20px; margin: 24px 0 6px; }
+.doc p, .doc ul { margin: 0 0 12px; }
+html.scroll, html.scroll body { height: auto; overscroll-behavior: auto; }

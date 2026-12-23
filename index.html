@@ -7,7 +7,7 @@
 <meta name="description" content="GrapeTap: five wine clues a day. Tap the map, earn your wine rank, share your score.">
 <title>GrapeTap · the daily wine map game</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Cpath%20d%3D'M50%2026C50%2016%2054%209%2062%204'%20stroke%3D'%238a5a34'%20stroke-width%3D'7'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3Cpath%20d%3D'M54%2024C62%206%2084%206%2094%2018%2086%2032%2068%2036%2054%2024Z'%20fill%3D'%237dbb55'%2F%3E%3Cg%20fill%3D'%238a34b4'%20stroke%3D'%233a1159'%20stroke-width%3D'3'%3E%3Ccircle%20cx%3D'50'%20cy%3D'84'%20r%3D'13'%2F%3E%3Ccircle%20cx%3D'35'%20cy%3D'63'%20r%3D'14'%2F%3E%3Ccircle%20cx%3D'65'%20cy%3D'63'%20r%3D'14'%2F%3E%3Ccircle%20cx%3D'22'%20cy%3D'40'%20r%3D'14'%2F%3E%3Ccircle%20cx%3D'78'%20cy%3D'40'%20r%3D'14'%2F%3E%3Ccircle%20cx%3D'50'%20cy%3D'40'%20r%3D'16'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <div id="app">
@@ -56,6 +56,7 @@
       <p class="fine">5 clues · 100 points each · one round per day</p>
       <button id="startBtn" class="primary">Start playing</button>
       <p id="introStats" class="fine"></p>
+      <p class="fine legal"><a href="privacy.html">Privacy</a> · <button type="button" class="link consentOpen">Cookie choices</button></p>
     </div>
   </section>
 
@@ -110,18 +111,30 @@
         <div><b id="statBest">0</b><span>best score</span></div>
       </div>
       <button id="shareBtn" class="primary">Share result</button>
-      <details id="recap">
-        <summary>Today's answers</summary>
-        <ul id="recapList"></ul>
-      </details>
+      <section id="recap">
+        <h2>Today's answers</h2>
+        <p class="fine">Tap an answer for the clue, the fact and the history.</p>
+        <div id="recapList"></div>
+      </section>
       <p class="fine">Next puzzle opens in <b id="countdown">--:--:--</b></p>
+      <p class="fine legal"><a href="privacy.html">Privacy</a> · <button type="button" class="link consentOpen">Cookie choices</button></p>
     </div>
   </section>
 
   <div id="toast" hidden></div>
+
+  <!-- Cookie consent: sits below the game so it never covers the map or buttons -->
+  <div id="consent" role="region" aria-label="Cookie choices" hidden>
+    <p>GrapeTap is free. With your OK, we and our ad partners use cookies to show ads and count visits. The game works the same either way. <a href="privacy.html">Privacy</a></p>
+    <div class="consentBtns">
+      <button type="button" id="consentNo">Decline</button>
+      <button type="button" id="consentYes">Accept</button>
+    </div>
+  </div>
 </div>
 
-<script src="clues.js?v=16"></script>
-<script src="game.js?v=16"></script>
+<script src="consent.js?v=17"></script>
+<script src="clues.js?v=17"></script>
+<script src="game.js?v=17"></script>
 </body>
 </html>

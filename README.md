@@ -13,6 +13,8 @@ Plain HTML, CSS and JavaScript. No build step, no server, no accounts.
 | `style.css` | Look and layout |
 | `game.js` | Game logic, map drawing, scoring, sharing, daily lock |
 | `clues.js` | The clue bank: 5 difficulty tiers × 34 clues = 34 days, then it loops |
+| `consent.js` | Cookie banner. Ad and analytics scripts go in `loadAdsAndAnalytics()` so they only load after Accept |
+| `privacy.html` | Privacy page linked from the banner and the first and last screens |
 | `map.json` | Country outlines (Natural Earth 1:50m via the `world-atlas` package, public domain) |
 | `relief.jpg` | Terrain picture drawn under the borders (Natural Earth 1:50m shaded relief, public domain) |
 

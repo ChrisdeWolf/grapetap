@@ -487,14 +487,27 @@
 
     const list = $("recapList");
     list.innerHTML = "";
+    const add = (parent, tag, cls, text) => {
+      const el = document.createElement(tag);
+      if (cls) el.className = cls;
+      el.textContent = text;
+      parent.appendChild(el);
+      return el;
+    };
     CLUES.forEach((c, i) => {
       const r = store.results[i];
-      const li = document.createElement("li");
-      const e = document.createElement("span"); e.textContent = r ? EMOJI[tier(r.s)] : "";
-      const a = document.createElement("span"); a.textContent = c.a;
-      const p = document.createElement("span"); p.textContent = r ? r.s : "";
-      li.append(e, a, p);
-      list.appendChild(li);
+      const item = document.createElement("details");
+      const sum = document.createElement("summary");
+      add(sum, "span", "", r ? EMOJI[tier(r.s)] : "");
+      add(sum, "span", "ans", c.a);
+      add(sum, "span", "pts", r ? String(r.s) : "");
+      item.appendChild(sum);
+      add(item, "div", "label", "Clue " + (i + 1));
+      add(item, "p", "clue", c.c);
+      if (r) add(item, "p", "dist", (r.s === 100 ? "Spot on · your tap was " : "Your tap was ") + fmtKm(r.km) + " away · " + r.s + "/100");
+      add(item, "p", "", c.f);
+      if (c.h) { add(item, "div", "label", "Background"); add(item, "p", "bg", c.h); }
+      list.appendChild(item);
     });
     tick();
   }
