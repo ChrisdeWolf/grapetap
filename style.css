@@ -182,3 +182,10 @@ a { color: var(--gold); }
 .doc h2 { font-family: var(--serif); font-size: 20px; margin: 24px 0 6px; }
 .doc p, .doc ul { margin: 0 0 12px; }
 html.scroll, html.scroll body { height: auto; overscroll-behavior: auto; }
+
+/* Age confirmation */
+#ageGate { position: absolute; inset: 0; z-index: 10; background: var(--bg); display: flex; padding: 24px 20px; overflow-y: auto; }
+#ageQ, #ageQ2 { font-family: var(--serif); font-size: 22px; line-height: 1.3; margin: 22px 0 6px; }
+.ageBtns { display: flex; gap: 10px; max-width: 380px; margin: 18px auto 0; }
+.ageBtns button { flex: 1; min-height: 50px; border-radius: 12px; font-size: 17px; }
+#ageNo { background: none; border: 1px solid var(--line); color: var(--muted); }
