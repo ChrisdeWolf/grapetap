@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#17090d">
+<meta name="robots" content="noindex">
+<meta name="description" content="GrapeTap Party: the wine map game for a group, on one screen.">
+<title>GrapeTap Party</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Cpath%20d%3D'M50%2026C50%2016%2054%209%2062%204'%20stroke%3D'%238a5a34'%20stroke-width%3D'7'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3Cpath%20d%3D'M54%2024C62%206%2084%206%2094%2018%2086%2032%2068%2036%2054%2024Z'%20fill%3D'%237dbb55'%2F%3E%3Cg%20fill%3D'%238a34b4'%20stroke%3D'%233a1159'%20stroke-width%3D'3'%3E%3Ccircle%20cx%3D'50'%20cy%3D'84'%20r%3D'13'%2F%3E%3Ccircle%20cx%3D'35'%20cy%3D'63'%20r%3D'14'%2F%3E%3Ccircle%20cx%3D'65'%20cy%3D'63'%20r%3D'14'%2F%3E%3Ccircle%20cx%3D'22'%20cy%3D'40'%20r%3D'14'%2F%3E%3Ccircle%20cx%3D'78'%20cy%3D'40'%20r%3D'14'%2F%3E%3Ccircle%20cx%3D'50'%20cy%3D'40'%20r%3D'16'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="party.css?v=2">
+</head>
+<body class="party">
+<div id="app">
+
+  <header id="bar">
+    <div class="brand">GrapeTap <span id="dayLabel">Party</span></div>
+    <div id="pips" aria-hidden="true"></div>
+  </header>
+
+  <!-- Setup -->
+  <section id="setup" class="screen">
+    <div class="card">
+      <h1>GrapeTap Party</h1>
+      <p class="tag">One screen · everyone plays · new clues</p>
+      <ol class="how">
+        <li>Everyone hears the clue. The answer is always a <b>place</b>.</li>
+        <li>Take turns to <b>tap the map</b>. Your pin stays hidden until everyone has had a go.</li>
+        <li>Closest pin scores most. Watch the <b>timer</b>, and the <b>final clue is worth double</b>.</li>
+      </ol>
+      <div id="names"></div>
+      <button type="button" id="addName" class="link">+ Add a player or team</button>
+      <div id="lengths" class="seg" role="group" aria-label="Game length">
+        <button type="button" data-n="5">Quick · 5 clues</button>
+        <button type="button" data-n="10">Full · 10 clues</button>
+      </div>
+      <div id="timers" class="seg" role="group" aria-label="Time per turn">
+        <button type="button" data-s="0">No timer</button>
+        <button type="button" data-s="20">20 sec</button>
+        <button type="button" data-s="30">30 sec</button>
+        <button type="button" data-s="45">45 sec</button>
+      </div>
+      <button type="button" id="startBtn" class="primary">Start the party</button>
+      <p><button type="button" id="resume" class="link" hidden>Carry on with the game in progress</button></p>
+      <p class="fine legal"><a href="index.html">The daily game</a></p>
+    </div>
+  </section>
+
+  <!-- Play -->
+  <section id="play" class="screen" hidden>
+    <div id="clueCard">
+      <div id="clueNum"></div>
+      <p id="clueText"></p>
+      <img id="clueImg" alt="Picture clue" hidden>
+    </div>
+
+    <div id="board"></div>
+
+    <div id="mapWrap">
+      <canvas id="map"></canvas>
+      <div class="zoom">
+        <button id="zoomIn" aria-label="Zoom in">+</button>
+        <button id="zoomOut" aria-label="Zoom out">−</button>
+      </div>
+      <div id="mapMsg" hidden></div>
+      <div id="timeBar" hidden><i id="timeFill"></i></div>
+      <button type="button" id="handoff" hidden>
+        <small>Next up</small>
+        <span id="handoffName"></span>
+        <small>Tap here when you're ready</small>
+      </button>
+    </div>
+
+    <div id="guessBar">
+      <span id="hint"></span>
+      <b id="timeNum" hidden></b>
+      <button id="confirmBtn" class="primary" disabled>Lock it in</button>
+    </div>
+
+    <div id="reveal" hidden>
+      <div id="revAnswer"></div>
+      <div id="revDist"></div>
+      <ol id="rows"></ol>
+      <p id="revFact"></p>
+      <p id="revCredit" class="fine" hidden></p>
+      <button id="nextBtn" class="primary">Next clue</button>
+    </div>
+  </section>
+
+  <!-- Final scores -->
+  <section id="over" class="screen" hidden>
+    <div class="card">
+      <p class="tag">GrapeTap Party</p>
+      <div id="trophy" aria-hidden="true">🏆</div>
+      <h1 id="winner"></h1>
+      <p id="winLine" class="fine"></p>
+      <ol id="finalList"></ol>
+      <button type="button" id="againBtn" class="primary">Play again with new clues</button>
+      <p><button type="button" id="changeBtn" class="link">Change players</button></p>
+      <p class="fine legal"><a href="index.html">The daily game</a></p>
+    </div>
+  </section>
+
+  <!-- Age confirmation: same question and same remembered answer as the daily game -->
+  <div id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageQ">
+    <div class="card">
+      <h1>GrapeTap</h1>
+      <p class="tag">Party mode</p>
+      <div id="ageAsk">
+        <p id="ageQ">Is everyone playing of legal drinking age?</p>
+        <p class="fine">That's 21 or older in the United States.</p>
+        <div class="ageBtns">
+          <button type="button" id="ageNo">No</button>
+          <button type="button" id="ageYes" class="primary">Yes</button>
+        </div>
+      </div>
+      <div id="ageSorry" hidden>
+        <p id="ageQ2">Sorry, GrapeTap is only for adults of legal drinking age.</p>
+        <button type="button" id="ageBack" class="link">Go back</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var KEY = "grapetap-age", gate = document.getElementById("ageGate"), id = function (x) { return document.getElementById(x); };
+      try { if (localStorage.getItem(KEY) === "yes") gate.hidden = true; } catch (e) { /* storage blocked: ask each visit */ }
+      id("ageYes").addEventListener("click", function () {
+        try { localStorage.setItem(KEY, "yes"); } catch (e) { /* ignore */ }
+        gate.hidden = true;
+      });
+      id("ageNo").addEventListener("click", function () { id("ageAsk").hidden = true; id("ageSorry").hidden = false; });
+      id("ageBack").addEventListener("click", function () { id("ageAsk").hidden = false; id("ageSorry").hidden = true; });
+    })();
+  </script>
+</div>
+
+<script src="party-clues.js?v=2"></script>
+<script src="party.js?v=2"></script>
+</body>
+</html>

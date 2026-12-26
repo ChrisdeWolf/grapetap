@@ -1,0 +1,109 @@
+/* GrapeTap party mode. Loaded after style.css, and only by party.html. */
+
+/* Setup */
+#names { max-width: 380px; margin: 0 auto; display: grid; gap: 8px; }
+.nameRow { display: flex; align-items: center; gap: 10px; }
+.nameRow i, .chip i, #rows i, #finalList i { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+.nameRow input {
+  flex: 1; min-width: 0; font: inherit; font-size: 17px; color: var(--cream);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+}
+.nameRow input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.nameRow input::placeholder { color: var(--muted); opacity: .7; }
+.nameRow button { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: none; color: var(--muted); font-size: 22px; line-height: 1; }
+#addName { display: block; margin: 12px auto 18px; font-size: 15px; }
+.seg { display: flex; gap: 8px; max-width: 380px; margin: 0 auto 10px; }
+.seg button { flex: 1; min-height: 48px; padding: 0 4px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); font-size: 15.5px; }
+#timers { margin-bottom: 16px; }
+#timers button { font-size: 14.5px; }
+.seg button.on { border-color: var(--gold); color: var(--cream); background: var(--panel-2); font-weight: 600; }
+#startBtn, #againBtn { width: 100%; max-width: 380px; }
+#resume, #changeBtn { font-size: 15px; }
+
+/* Scoreboard */
+#board { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.chip { display: flex; align-items: center; gap: 7px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 14.5px; }
+.chip i { width: 10px; height: 10px; }
+.chip b { color: var(--gold); font-variant-numeric: tabular-nums; }
+.chip.now { border-color: var(--c); background: var(--panel-2); }
+
+/* "Next up" cover over the map between turns */
+#handoff {
+  position: absolute; inset: 0; z-index: 2; border: 0; padding: 24px;
+  background: rgba(23, 9, 13, .96); color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center;
+}
+#handoff small { font-size: 14px; letter-spacing: 1.2px; text-transform: uppercase; }
+#handoffName { font-family: var(--serif); font-size: 40px; font-weight: 700; line-height: 1.1; color: var(--c); }
+
+/* Turn timer: a bar along the top of the map and a number beside the button */
+#timeBar { position: absolute; left: 0; right: 0; top: 0; height: 8px; background: rgba(23, 9, 13, .55); z-index: 1; }
+#timeFill { display: block; height: 100%; width: 100%; background: var(--gold); }
+#timeBar.hurry #timeFill { background: #ff5a4f; }
+#timeNum { font-family: var(--serif); font-size: 28px; color: var(--gold); min-width: 34px; text-align: center; font-variant-numeric: tabular-nums; }
+#timeNum.hurry { color: #ff5a4f; }
+
+/* Picture clues: tap the photo to see it full screen */
+#clueImg { display: block; width: 100%; max-height: 24vh; object-fit: cover; border-radius: 10px; margin-top: 10px; cursor: zoom-in; }
+#clueImg.big { position: fixed; inset: 0; z-index: 20; width: 100vw; height: 100vh; height: 100dvh; max-height: none; margin: 0; border-radius: 0; object-fit: contain; background: #000; cursor: zoom-out; }
+#play.revealed #clueImg:not(.big) { max-height: 12vh; }
+#revCredit { font-size: 12px; margin: -6px 0 12px; }
+#rows.none .who::after { content: none !important; }
+
+/* Reveal */
+.party #reveal { max-height: 58%; overflow-y: auto; }
+#rows { list-style: none; margin: 10px 0 0; padding: 0; }
+#rows li { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 16px; border-top: 1px solid var(--line); }
+#rows .who { font-weight: 600; }
+#rows .km { margin-left: auto; color: var(--muted); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+#rows .pts { min-width: 48px; text-align: right; color: var(--gold); font-family: var(--serif); font-size: 18px; font-variant-numeric: tabular-nums; }
+#rows li:first-child .who::after { content: " 🍾"; }
+
+/* Final scores */
+#trophy { font-size: 64px; line-height: 1; }
+#winner { font-size: 44px; line-height: 1.1; }
+#finalList { list-style: none; padding: 0; margin: 18px auto; max-width: 380px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; text-align: left; }
+#finalList li { display: flex; align-items: center; gap: 12px; padding: 11px 14px; background: var(--panel); border-top: 1px solid var(--line); font-size: 17px; }
+#finalList li:first-child { border-top: 0; }
+#finalList li.top { background: var(--panel-2); }
+#finalList .who { font-weight: 600; }
+#finalList .who small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+#finalList .pts { margin-left: auto; font-family: var(--serif); font-size: 24px; color: var(--gold); font-variant-numeric: tabular-nums; }
+
+/* TV or laptop: clue and scores down the left, a big map on the right */
+@media (min-width: 900px) {
+  .party #app { max-width: none; }
+  .party #bar { padding: 12px 24px; }
+  .party .brand { font-size: 24px; }
+  .party #dayLabel { font-size: 19px; }
+  .party .pip { width: 15px; height: 15px; }
+
+  .party #play { display: grid; grid-template-columns: clamp(380px, 32vw, 620px) 1fr; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .party #clueCard { grid-column: 1; grid-row: 1; padding: 22px 26px 24px; }
+  .party #board { grid-column: 1; grid-row: 2; flex-direction: column; flex-wrap: nowrap; gap: 8px; padding: 18px 26px; border-bottom: 0; overflow-y: auto; }
+  .party #guessBar, .party #reveal { grid-column: 1; grid-row: 3; }
+  .party #mapWrap { grid-column: 2; grid-row: 1 / -1; border-left: 1px solid var(--line); }
+
+  .party #clueNum { font-size: 15px; margin-bottom: 8px; }
+  .party #clueText { font-size: clamp(24px, 2.1vw, 38px); line-height: 1.3; }
+  .chip { font-size: clamp(18px, 1.5vw, 26px); padding: 9px 16px; border-radius: 14px; }
+  .chip i { width: 14px; height: 14px; }
+  .chip b { margin-left: auto; font-family: var(--serif); }
+  .party #guessBar { flex-direction: column; align-items: stretch; padding: 18px 26px 24px; }
+  .party #hint { font-size: 18px; }
+  #timeNum { font-size: clamp(56px, 5vw, 96px); line-height: 1; }
+  #timeBar { height: 12px; }
+  #clueImg, #play.revealed #clueImg:not(.big) { max-height: 34vh; margin-top: 16px; }
+  #play.revealed #clueImg:not(.big) { max-height: 20vh; }
+  .party #confirmBtn, .party #nextBtn { font-size: 20px; min-height: 58px; }
+  .party #reveal { max-height: 62vh; padding: 20px 26px 24px; }
+  .party #revAnswer { font-size: clamp(26px, 2.2vw, 38px); }
+  .party #revDist { font-size: 17px; }
+  .party #revFact { font-size: clamp(17px, 1.3vw, 22px); }
+  #rows li { font-size: clamp(18px, 1.4vw, 24px); padding: 8px 0; }
+  #rows .km { font-size: clamp(15px, 1.1vw, 19px); }
+  #rows .pts { font-size: clamp(20px, 1.6vw, 28px); min-width: 64px; }
+  #handoffName { font-size: clamp(56px, 6vw, 110px); }
+  #handoff small { font-size: 18px; }
+  .party .zoom button { width: 52px; height: 52px; }
+}

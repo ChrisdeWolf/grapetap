@@ -13,6 +13,7 @@ Plain HTML, CSS and JavaScript. No build step, no server, no accounts.
 | `style.css` | Look and layout |
 | `game.js` | Game logic, map drawing, scoring, sharing, daily lock |
 | `clues.js` | The clue bank: 5 difficulty tiers × 34 clues = 34 days, then it loops |
+| `party.html`, `party.js`, `party.css`, `party-clues.js`, `pics/` | Party mode: a separate page for a group on one screen, with its own clues. The daily game does not load or link to any of it |
 | `privacy.html` | Privacy page linked from the first and last screens |
 | `map.json` | Country outlines (Natural Earth 1:50m via the `world-atlas` package, public domain) |
 | `relief.jpg` | Terrain picture drawn under the borders (Natural Earth 1:50m shaded relief, public domain) |
@@ -24,6 +25,32 @@ Plain HTML, CSS and JavaScript. No build step, no server, no accounts.
 - New puzzle at 9pm New York time, all year round.
 - One play per day, remembered in the browser (`localStorage`), along with streak and best score.
 - Closing the page mid-game resumes at the same clue.
+
+## Party mode
+
+Open `party.html` (for example `https://<your-site>/party.html`) on a laptop connected to the TV, or on one phone passed around.
+
+- 2 to 6 players or teams take turns dropping a pin for the same clue. Pins stay hidden until everyone has had a go, and the order rotates each clue.
+- Quick game: 5 clues. Full game: 10 clues. Same scoring as the daily game, and the final clue is worth double.
+- Turn timer: 20, 30 (default) or 45 seconds, or off. It starts when the player taps the "Next up" cover. At zero, a pin already on the map is locked in; no pin scores nothing.
+- Each game includes picture clues (1 in a quick game, 2 in a full one): a photo plus a hint. Tap the photo to see it full screen.
+- The 39 clues in `party-clues.js` (32 text, 7 picture) are not in the daily bank. Clues already played on a device are skipped until a group runs out, so three full games in a row are all new.
+- A game in progress survives a refresh ("Carry on with the game in progress"). It uses its own saved data and never touches daily results or streaks.
+- The daily game has no link to it; share the address with whoever is hosting.
+
+### Photo credits
+
+The photos in `pics/` are from Wikimedia Commons, resized to 1280 pixels, and are used under their Creative Commons licences. The credit is also shown in the game with each answer.
+
+| File | Photographer | Licence |
+| --- | --- | --- |
+| `san-gimignano.jpg` | Chensiyuan | CC BY-SA 4.0 |
+| `carcassonne.jpg` | Chensiyuan | CC BY-SA 4.0 |
+| `positano.jpg` | JeCCo | CC BY 4.0 |
+| `pfalzgrafenstein.jpg` | Jörg Braukmann | CC BY-SA 4.0 |
+| `ronda.jpg` | Mark Gilbert | CC BY 3.0 |
+| `reims.jpg` | Gennadii Saus i Segura | CC BY-SA 4.0 |
+| `sirmione.jpg` | Josep M. Gracia | CC BY-SA 4.0 |
 
 ## Run it locally
 
